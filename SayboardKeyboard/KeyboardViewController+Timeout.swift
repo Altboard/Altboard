@@ -11,6 +11,7 @@ extension KeyboardViewController {
     self.processingTimeoutTimer = nil
     self.processingStartTime = nil
     self.receivedPingDuringProcessing = false
+    self.discardsStaleRecordingReply = false
   }
 
   func startProcessingTimeout() {

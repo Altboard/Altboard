@@ -98,9 +98,9 @@ enum ModelVariant: String, CaseIterable, Identifiable, Codable, Sendable {
 
   var downloadSizeMB: Int {
     switch self {
-    case .whisperTiny: 69
-    case .whisperBase: 132
-    case .whisperSmall: 445
+    case .whisperTiny: 70
+    case .whisperBase: 133
+    case .whisperSmall: 446
     case .whisperTurbo: 478
     case .parakeetV2: 450
     case .parakeetV3: 477
@@ -218,7 +218,7 @@ enum ModelVariant: String, CaseIterable, Identifiable, Codable, Sendable {
 
   var supportsTranslation: Bool {
     switch self.engine {
-    case .whisperKit: true
+    case .whisperKit: self != .whisperTurbo
     case .parakeet, .moonshine: false
     }
   }

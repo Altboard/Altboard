@@ -3749,6 +3749,184 @@
         }
       }
     },
+    "Recording lost: Altboard closed. Try dictating again": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записът е изгубен: приложението Altboard се затвори. Опитайте да диктувате отново"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrávka byla ztracena: aplikace Altboard se zavřela. Zkuste diktovat znovu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optagelsen gik tabt: Altboard blev lukket. Prøv at diktere igen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahme verloren: Altboard wurde geschlossen. Diktieren Sie bitte noch einmal"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η εγγραφή χάθηκε: η εφαρμογή Altboard έκλεισε. Δοκιμάστε να υπαγορεύσετε ξανά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación perdida: Altboard se cerró. Intente dictar de nuevo"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvestis läks kaduma: Altboard suleti. Proovige uuesti dikteerida"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallennus menetettiin: Altboard sulkeutui. Yritä sanella uudelleen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement perdu : Altboard s’est fermé. Réessayez de dicter"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग खो गई: Altboard बंद हो गया। दोबारा डिक्टेट करके देखें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snimka je izgubljena: aplikacija Altboard se zatvorila. Pokušajte ponovno diktirati"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A felvétel elveszett: az Altboard bezárult. Próbáljon meg újra diktálni"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrazione persa: Altboard si è chiuso. Provi a dettare di nuovo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altboardが終了したため、録音が失われました。もう一度音声入力してください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altboard가 종료되어 녹음이 손실되었습니다. 다시 받아쓰기를 해 보세요"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Įrašas prarastas: Altboard programėlė užsidarė. Pabandykite diktuoti dar kartą"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieraksts zaudēts: lietotne Altboard aizvērās. Mēģiniet diktēt vēlreiz"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opptaket gikk tapt: Altboard ble lukket. Prøv å diktere igjen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opname verloren: Altboard is afgesloten. Probeer opnieuw te dicteren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagranie utracone: aplikacja Altboard została zamknięta. Spróbuj podyktować ponownie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravação perdida: o Altboard foi fechado. Tente ditar novamente"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înregistrarea s-a pierdut: aplicația Altboard s-a închis. Încercați să dictați din nou"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись потеряна: приложение Altboard закрылось. Попробуйте продиктовать ещё раз"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrávka sa stratila: aplikácia Altboard sa zatvorila. Skúste diktovať znova"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posnetek je izgubljen: aplikacija Altboard se je zaprla. Poskusite znova narekovati"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelningen gick förlorad: Altboard stängdes. Försök diktera igen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt kayboldu: Altboard kapandı. Tekrar dikte etmeyi deneyin"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запис втрачено: застосунок Altboard закрився. Спробуйте продиктувати ще раз"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录音已丢失：Altboard 已关闭。请重新听写"
+          }
+        }
+      }
+    },
     "Remove redundancy": {
       "extractionState": "stale",
       "localizations": {

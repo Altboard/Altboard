@@ -488,6 +488,14 @@ private struct SayboardRootView: View {
       self.showsHostReturnHint = true
     }
 
+    if self.speechService.isRecording {
+      self.speechService.confirmRecording()
+      if !staysInApp {
+        self.returnToHostWhenResolved()
+      }
+      return
+    }
+
     guard self.tryStartDictation() else {
       self.showsHostReturnHint = false
       return

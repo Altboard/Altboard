@@ -200,6 +200,10 @@ struct SharedSettings {
     nonmutating set { defaults.set(newValue, forKey: SharedKey.periodShortcutEnabled) }
   }
 
+  var deleteByWordEnabled: Bool {
+    self.defaults.bool(forKey: SharedKey.deleteByWordEnabled)
+  }
+
   var alsoCopyToClipboard: Bool {
     get { self.defaults.bool(forKey: SharedKey.alsoCopyToClipboard) }
     nonmutating set { defaults.set(newValue, forKey: SharedKey.alsoCopyToClipboard) }

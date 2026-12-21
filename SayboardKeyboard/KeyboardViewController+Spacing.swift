@@ -15,10 +15,12 @@ extension KeyboardViewController {
     )
     proxy.insertText(separators.leading + text + separators.trailing)
     self.previousSpaceTap = nil
+    self.deletion = nil
     return separators
   }
 
   func insertSpace() {
+    self.deletion = nil
     let proxy = textDocumentProxy
     let uptime = ProcessInfo.processInfo.systemUptime
     let before = proxy.documentContextBeforeInput

@@ -206,13 +206,11 @@ extension ExtendedKeyboardLayout {
         }
       }
       self.punctRowContent(narrowKeyWidth: narrowKeyWidth)
-      KeyButton(
-        content: .systemImage("delete.left"),
+      DeleteKey(
         fixedWidth: wideKeyWidth,
-        fillOnPress: true,
-      ) {
-        self.proxy.deleteBackward()
-      }
+        deletesWords: self.keyboardState.deleteByWordEnabled,
+        proxy: self.proxy,
+      )
     }
     .padding(.horizontal, 4.kbScaled)
   }

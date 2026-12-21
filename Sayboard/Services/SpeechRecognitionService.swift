@@ -246,7 +246,12 @@ final class SpeechRecognitionService: ObservableObject {
   }
 
   private func ensureSessionActive() -> Bool {
-    guard !self.session.isSessionActive else {
+    if self.session.isSessionActive {
+      self.session.restartIfSilent(reason: "capture start")
+      guard self.session.isSessionActive else {
+        return false
+      }
+      self.session.reassertActiveFlag()
       return true
     }
     do {
@@ -286,9 +291,14 @@ extension SpeechRecognitionService {
     ) { [weak self] in
       Task { @MainActor [weak self] in
         guard let self else { return }
+        let captureLost = self.isRecording && !self.session.isCaptureLive
+        if captureLost {
+          self.session.restartIfSilent(reason: "status request")
+        }
         let active = self.session.isSessionActive
-        let recording = self.isRecording
+        let recording = self.isRecording && !captureLost
         if active {
+          self.session.reassertActiveFlag()
           TranscriptionBridge.postDarwinNotification(DarwinNotificationName.sessionStarted)
         }
         if recording {
@@ -305,6 +315,18 @@ extension SpeechRecognitionService {
     self.session.onSessionEnded = { [weak self] in
       Task { @MainActor [weak self] in await self?.stopRecording() }
     }
+    self.session.onCaptureLost = { [weak self] in
+      Task { @MainActor [weak self] in await self?.stopRecording() }
+    }
+  }
+
+  func confirmRecording() {
+    guard self.session.isCaptureLive else {
+      self.session.restartIfSilent(reason: "start request during recording")
+      return
+    }
+    self.session.reassertActiveFlag()
+    TranscriptionBridge.postDarwinNotification(DarwinNotificationName.dictationStarted)
   }
 
   func forwardSessionState() {
@@ -338,6 +360,10 @@ extension SpeechRecognitionService {
           return
         }
         let _ = String(describing: self.activeLoadState)
+        if self.isRecording {
+          self.confirmRecording()
+          return
+        }
         await self.startRecordingAfterModelLoad()
       }
     }

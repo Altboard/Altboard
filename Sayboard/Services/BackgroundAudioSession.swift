@@ -33,11 +33,17 @@ final class BackgroundAudioSession: ObservableObject {
 
   var onSessionEnded: (() -> Void)?
 
+  var onCaptureLost: (() -> Void)?
+
   let audioEngine = AVAudioEngine()
 
   nonisolated let levelBridge = AudioLevelBridge(mode: .writer)
 
   nonisolated let tapDiagnostics = OSAllocatedUnfairLock<TapDiagnostics>(initialState: TapDiagnostics())
+
+  var isCaptureLive: Bool {
+    self.tapState.withLock { $0 != nil } && self.isTapReceivingBuffers
+  }
 
   func startSession() throws {
     guard !self.isSessionActive else {
@@ -60,10 +66,12 @@ final class BackgroundAudioSession: ObservableObject {
 
     self.isSessionActive = true
     self.settings.isSessionActive = true
-    self.settings.mainAppHeartbeat = CFAbsoluteTimeGetCurrent()
+    self.stampEngineStart()
     TranscriptionBridge.postDarwinNotification(DarwinNotificationName.sessionStarted)
 
+    self.isInterrupted = false
     self.setupInterruptionObserver()
+    self.setupConfigurationChangeObserver()
     self.resetInactivityTimer()
   }
 
@@ -95,6 +103,11 @@ final class BackgroundAudioSession: ObservableObject {
       NotificationCenter.default.removeObserver(observer)
       self.interruptionObserver = nil
     }
+    if let observer = configurationChangeObserver {
+      NotificationCenter.default.removeObserver(observer)
+      self.configurationChangeObserver = nil
+    }
+    self.isInterrupted = false
   }
 
   func activateTap(accumulator: AudioBufferAccumulator, recorder: AudioRecorder) {
@@ -149,6 +162,18 @@ final class BackgroundAudioSession: ObservableObject {
     self.resetInactivityTimer()
   }
 
+  func restartIfSilent(reason: String) {
+    guard self.isSessionActive, !self.isInterrupted, !self.isTapReceivingBuffers else { return }
+    self.rebuildEngine(reason: reason)
+  }
+
+  func reassertActiveFlag() {
+    guard self.isSessionActive else { return }
+    self.settings.isSessionActive = true
+  }
+
+  private static let silentTapLimit: CFTimeInterval = 1.5
+
   private let settings = SharedSettings()
   private nonisolated let tapState = OSAllocatedUnfairLock<TapState?>(initialState: nil)
   private var inactivityTimer: Timer?
@@ -159,6 +184,64 @@ final class BackgroundAudioSession: ObservableObject {
     initialState: (buffer: [Float](repeating: 0, count: AudioBufferMath.rmsPreFilterWindowSize), index: 0)
   )
   private var interruptionObserver: NSObjectProtocol?
+  private var configurationChangeObserver: NSObjectProtocol?
+  private var isInterrupted = false
+
+  private var isTapReceivingBuffers: Bool {
+    let heartbeatAge = CFAbsoluteTimeGetCurrent() - self.lastHeartbeatTime.withLock { $0 }
+    return self.audioEngine.isRunning && heartbeatAge < Self.silentTapLimit
+  }
+
+  private func stampEngineStart() {
+    let now = CFAbsoluteTimeGetCurrent()
+    self.lastHeartbeatTime.withLock { $0 = now }
+    self.settings.mainAppHeartbeat = now
+  }
+
+  private func setupConfigurationChangeObserver() {
+    self.configurationChangeObserver = NotificationCenter.default.addObserver(
+      forName: .AVAudioEngineConfigurationChange,
+      object: self.audioEngine,
+      queue: .main,
+    ) { [weak self] _ in
+      Task { @MainActor [weak self] in
+        self?.restartIfSilent(reason: "configuration change")
+      }
+    }
+  }
+
+  private func rebuildEngine(reason _: String) {
+    guard self.isSessionActive, !self.isInterrupted else { return }
+    let wasCapturing = self.tapState.withLock { state -> Bool in
+      let armed = state != nil
+      state = nil
+      return armed
+    }
+    self.audioEngine.stop()
+    var startError: (any Error)?
+    do {
+      try self.installPersistentTap()
+      try ObjCExceptionCatcher.catchException {
+        self.audioEngine.prepare()
+        do {
+          try self.audioEngine.start()
+        } catch {
+          startError = error
+        }
+      }
+    } catch {
+      startError = error
+    }
+    if startError != nil {
+      self.endSession()
+      return
+    }
+    self.stampEngineStart()
+    self.reassertActiveFlag()
+    if wasCapturing {
+      self.onCaptureLost?()
+    }
+  }
 
   private func resetLevelState() {
     self.previousLevel.withLock { $0 = 0 }
@@ -300,10 +383,12 @@ final class BackgroundAudioSession: ObservableObject {
 
     switch type {
     case .began:
+      self.isInterrupted = true
       self.deactivateTap()
       self.onInterruptionBegan?()
 
     case .ended:
+      self.isInterrupted = false
       let shouldResume = optionsValue.map {
         AVAudioSession.InterruptionOptions(rawValue: $0).contains(.shouldResume)
       } ?? false
@@ -313,6 +398,7 @@ final class BackgroundAudioSession: ObservableObject {
       }
       do {
         try self.audioEngine.start()
+        self.stampEngineStart()
         self.resetInactivityTimer()
       } catch {
         self.endSession()

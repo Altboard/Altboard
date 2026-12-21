@@ -156,7 +156,9 @@ extension KeyboardViewController {
       return
     }
 
-    for _ in 0 ..< expected.count {
+    self.deletion = nil
+
+    for _ in 0 ..< TextDeletion.pressCount(for: expected[...]) {
       textDocumentProxy.deleteBackward()
     }
 
@@ -199,8 +201,9 @@ extension KeyboardViewController {
     let targetText = self.keyboardState.llmTextHistory[targetIndex]
 
     self.isPerformingHistoryNavigation = true
+    self.deletion = nil
 
-    for _ in 0 ..< beforeText.count {
+    for _ in 0 ..< TextDeletion.pressCount(for: beforeText[...]) {
       textDocumentProxy.deleteBackward()
     }
 

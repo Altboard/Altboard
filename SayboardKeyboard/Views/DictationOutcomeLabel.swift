@@ -16,13 +16,18 @@ struct DictationOutcomeLabel: View {
       .padding(.top, 4.kbScaled)
       .padding(.bottom, 8.kbScaled)
       .task(id: self.outcome) {
-        try? await Task.sleep(for: Self.visibleDuration)
+        try? await Task.sleep(for: self.visibleDuration)
         guard !Task.isCancelled else { return }
         self.onDismiss()
       }
   }
 
-  private static let visibleDuration = Duration.seconds(4)
+  private var visibleDuration: Duration {
+    switch self.outcome {
+    case .noSpeech, .engineFailed: .seconds(4)
+    case .appClosed: .seconds(6)
+    }
+  }
 
   private var labelText: Text {
     let text = Text(self.message)
@@ -34,6 +39,7 @@ struct DictationOutcomeLabel: View {
     switch self.outcome {
     case .noSpeech: "No speech recognized. Try speaking again"
     case .engineFailed: "Dictation failed. Try a different speech model in Altboard"
+    case .appClosed: "Recording lost: Altboard closed. Try dictating again"
     }
   }
 }

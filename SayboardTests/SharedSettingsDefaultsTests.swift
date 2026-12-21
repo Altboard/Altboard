@@ -40,6 +40,16 @@ struct SharedSettingsDefaultsTests {
     #expect(settings.periodShortcutEnabled)
   }
 
+  @Test
+  func `deleting by word stays off until the user turns it on`() throws {
+    let suiteName = Self.uniqueSuiteName()
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer { Self.cleanup(suiteName: suiteName) }
+    _ = SharedSettings()
+
+    #expect(!SharedSettings(defaults: defaults).deleteByWordEnabled)
+  }
+
   private static func uniqueSuiteName() -> String {
     "app.sayboard.tests.\(UUID().uuidString)"
   }

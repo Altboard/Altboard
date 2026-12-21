@@ -37,11 +37,12 @@ final class KeyboardState: ObservableObject {
   @Published var needsInputModeSwitchKey = false
   @Published var showGlobeKey = true
   @Published var keyboardHapticsEnabled = true
+  @Published var deleteByWordEnabled = false
   @Published var keyboardKind = KeyboardKind.standard
   @Published var isDictationLocked = false
   @Published var showsMicHint = false
 
-  var onStaleLevelDetected: (() -> Void)?
+  var onWatchdogVerdict: ((RecordingWatchdog.Verdict) -> Bool)?
 
   var openURLAction: ((URL) -> Void)?
 
@@ -57,6 +58,18 @@ final class KeyboardState: ObservableObject {
 
   var hasLLMHistory: Bool {
     self.llmTextHistory.count > 1
+  }
+
+  var isAwaitingRecordingReply: Bool {
+    self.displayLink != nil && self.watchdog.isAwaitingReply
+  }
+
+  func noteRecordingReply() {
+    self.watchdog.noteRecordingReply(at: CACurrentMediaTime())
+  }
+
+  func noteSessionReply() {
+    self.watchdog.noteSessionReply(at: CACurrentMediaTime())
   }
 
   func clearLLMHistory() {
@@ -107,9 +120,9 @@ final class KeyboardState: ObservableObject {
     self.showGlobeKey = self.settings.showGlobeKey
     self.needsInputModeSwitchKey = self.settings.needsInputModeSwitchKey
     self.keyboardHapticsEnabled = self.settings.keyboardHapticsEnabled
+    self.deleteByWordEnabled = self.settings.deleteByWordEnabled
     self.syncDictationLock()
     self.checkDiskSpace()
-    let _ = self.displayLink != nil
   }
 
   func syncModelLoading() {
@@ -148,9 +161,7 @@ final class KeyboardState: ObservableObject {
 
   func startLevelPolling() {
     guard self.displayLink == nil else { return }
-    self.lastPolledLevel = 0
-    self.lastLevelChangeTime = CACurrentMediaTime()
-    self.staleLevelDetected = false
+    self.watchdog = RecordingWatchdog(now: CACurrentMediaTime())
     let target = DisplayLinkTarget { [weak self] in
       guard let self else { return false }
       self.pollAudioLevel()
@@ -171,16 +182,12 @@ final class KeyboardState: ObservableObject {
     self.audioLevel = 0
   }
 
-  private static let staleLevelThreshold: TimeInterval = 2
-
   private let settings = SharedSettings()
   private let levelBridge = AudioLevelBridge(mode: .reader)
   private var displayLink: CADisplayLink?
   private var displayLinkTarget: DisplayLinkTarget?
-  private var lastLevelChangeTime: CFTimeInterval = 0
-  private var lastPolledLevel: Float = 0
+  private var watchdog = RecordingWatchdog(now: 0)
   private var pollCount = 0
-  private var staleLevelDetected = false
 
   private func checkDiskSpace() {
     self.isLowDiskSpace = DiskSpace.isLow()
@@ -189,11 +196,6 @@ final class KeyboardState: ObservableObject {
   private func pollAudioLevel() {
     let newLevel = self.levelBridge.readLevel()
     let now = CACurrentMediaTime()
-
-    if newLevel != self.lastPolledLevel {
-      self.lastPolledLevel = newLevel
-      self.lastLevelChangeTime = now
-    }
 
     if newLevel != self.audioLevel {
       withAnimation(.interpolatingSpring(duration: 0.08, bounce: 0)) {
@@ -204,15 +206,14 @@ final class KeyboardState: ObservableObject {
     self.pollCount += 1
     if self.pollCount % 20 == 0 { }
 
-    if
-      !self.staleLevelDetected,
-      self.isRecording,
-      self.lastLevelChangeTime > 0,
-      now - self.lastLevelChangeTime >= Self.staleLevelThreshold
-    {
-      self.staleLevelDetected = true
+    guard self.isRecording, !self.isProcessing else { return }
+    let verdict = self.watchdog.poll(level: newLevel, now: now) {
+      self.settings.synchronize()
+      return CFAbsoluteTimeGetCurrent() - self.settings.mainAppHeartbeat
+    }
+    guard verdict != .recording else { return }
+    if self.onWatchdogVerdict?(verdict) != true {
       self.stopLevelPolling()
-      self.onStaleLevelDetected?()
     }
   }
 }

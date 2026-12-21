@@ -59,13 +59,11 @@ extension StandardKeyboardLayout {
           if self.keyboardState.showsAIButton {
             self.aiButton.transition(.opacity.combined(with: .scale))
           }
-          KeyButton(
-            content: .systemImage("delete.left"),
+          DeleteKey(
             fixedWidth: self.chrome.sideButtonWidth,
-            fillOnPress: true,
-          ) {
-            self.proxy.deleteBackward()
-          }
+            deletesWords: self.keyboardState.deleteByWordEnabled,
+            proxy: self.proxy,
+          )
         }
       }
     }

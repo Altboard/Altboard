@@ -5,4 +5,6 @@ enum DictationOutcome: String, Sendable {
   case noSpeech
 
   case engineFailed
+
+  case appClosed
 }

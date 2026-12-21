@@ -118,6 +118,7 @@ struct MicAnimatedButton: View {
 
   private func handleTap() {
     self.keyboardState.dismissMicHint()
+    self.keyboardState.dictationOutcome = nil
     if self.keyboardState.isRecording {
       self.proxy.stopDictation()
     } else if self.keyboardState.isDictationLocked {

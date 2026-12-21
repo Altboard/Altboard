@@ -26745,6 +26745,184 @@
         }
       }
     },
+    "Delete by Word" : {
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изтриване по думи"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mazat po slovech"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slet ord for ord"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wortweise löschen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή ανά λέξη"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar por palabras"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kustuta sõnade kaupa"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista sanoittain"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer mot par mot"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दवार डिलीट करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Briši riječ po riječ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Törlés szavanként"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina parole intere"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語単位で削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단어별 삭제"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trinti po žodį"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzēst pa vārdiem"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett hele ord"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder per woord"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuwaj całe wyrazy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar por palavra"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ștergere cuvânt cu cuvânt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаление по словам"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vymazávať celé slová"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Briši besedo po besedo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera per ord"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sözcük Sözcük Sil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видаляти послівно"
+          }
+        },
+        "zh" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "逐词删除"
+          }
+        }
+      }
+    },
     "Delete Recordings" : {
       "localizations" : {
         "bg" : {
@@ -53038,6 +53216,184 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切换回原模型"
+          }
+        }
+      }
+    },
+    "Tapping the delete key erases a whole word. Slide left on the key to delete characters one at a time, and back to the right to restore them." : {
+      "localizations" : {
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Докосването на клавиша за изтриване изтрива цяла дума. Плъзнете пръст наляво по клавиша, за да изтривате символите един по един, и обратно надясно, за да ги възстановите."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klepnutím na klávesu Smazat odstraníte celé slovo. Posunutím prstu po klávese doleva mažete znaky po jednom a posunutím zpět doprava je obnovíte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et tryk på slettetasten sletter et helt ord. Skub fingeren til venstre på tasten for at slette ét tegn ad gangen, og tilbage til højre for at gendanne dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durch Tippen auf die Löschtaste wird ein ganzes Wort gelöscht. Wischen Sie auf der Taste nach links, um Zeichen einzeln zu löschen, und zurück nach rechts, um sie wiederherzustellen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το πάτημα του πλήκτρου διαγραφής σβήνει ολόκληρη λέξη. Σύρετε το δάχτυλο αριστερά πάνω στο πλήκτρο για να διαγράφετε χαρακτήρες έναν-έναν και ξανά δεξιά για να τους επαναφέρετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al tocar la tecla de borrar, se elimina una palabra entera. Deslice el dedo a la izquierda sobre la tecla para borrar los caracteres de uno en uno, y de nuevo a la derecha para recuperarlos."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kustutusklahvi puudutus kustutab terve sõna. Libistage sõrme klahvil vasakule, et kustutada märke ükshaaval, ja tagasi paremale, et need taastada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistonäppäimen napautus poistaa kokonaisen sanan. Vedä sormea näppäimen päällä vasemmalle poistaaksesi merkkejä yksi kerrallaan ja takaisin oikealle palauttaaksesi ne."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La touche Supprimer efface un mot entier à chaque toucher. Faites glisser le doigt vers la gauche sur la touche pour effacer les caractères un à un, puis vers la droite pour les rétablir."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिलीट की पर टैप करने से पूरा शब्द मिट जाता है। अक्षरों को एक-एक करके डिलीट करने के लिए की पर उँगली बाईं ओर स्लाइड करें, और उन्हें वापस लाने के लिए फिर से दाईं ओर।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodirom tipke za brisanje uklanja se cijela riječ. Povucite prstom ulijevo po tipki da biste brisali znak po znak, a natrag udesno da biste ih vratili."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Törlés billentyű koppintásra egy teljes szót töröl. Húzza az ujját balra a billentyűn a karakterek egyenkénti törléséhez, majd vissza jobbra a visszaállításukhoz."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toccando il tasto Elimina si cancella un’intera parola. Trascini il dito verso sinistra sul tasto per cancellare i caratteri uno alla volta, e di nuovo verso destra per ripristinarli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除キーをタップすると単語全体が削除されます。キーの上で指を左にスライドすると1文字ずつ削除され、右に戻すと元に戻ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제 키를 탭하면 단어 전체가 지워집니다. 키 위에서 손가락을 왼쪽으로 밀면 한 글자씩 지워지고, 다시 오른쪽으로 밀면 되돌아옵니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palietus trynimo klavišą ištrinamas visas žodis. Braukite pirštu klavišu į kairę, kad ištrintumėte simbolius po vieną, ir atgal į dešinę, kad juos atkurtumėte."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pieskaroties dzēšanas taustiņam, tiek izdzēsts viss vārds. Velciet pirkstu pa taustiņu pa kreisi, lai dzēstu rakstzīmes pa vienai, un atpakaļ pa labi, lai tās atjaunotu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et trykk på slettetasten sletter et helt ord. Skyv fingeren til venstre på tasten for å slette ett tegn om gangen, og tilbake til høyre for å gjenopprette dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een tik op de verwijdertoets wist een heel woord. Veeg op de toets naar links om tekens één voor één te verwijderen, en terug naar rechts om ze te herstellen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stuknięcie klawisza usuwania kasuje całe słowo. Przesuń palec po klawiszu w lewo, aby usuwać znaki pojedynczo, i z powrotem w prawo, aby je przywrócić."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocar na tecla Apagar remove uma palavra inteira. Deslize o dedo para a esquerda sobre a tecla para apagar os caracteres um a um e de volta para a direita para restaurá-los."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atingerea tastei de ștergere elimină un cuvânt întreg. Glisați degetul spre stânga pe tastă pentru a șterge caracterele unul câte unul și înapoi spre dreapta pentru a le restabili."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Касание клавиши удаления стирает слово целиком. Чтобы удалять по одному символу, сдвиньте палец по клавише влево, а чтобы вернуть символы — вправо."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťuknutím na kláves Vymazať odstránite celé slovo. Posunutím prsta po klávese doľava mažete znaky po jednom a posunutím späť doprava ich obnovíte."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotik tipke za brisanje izbriše celo besedo. Če želite brisati znake enega za drugim, s prstom podrsajte po tipki v levo, za obnovitev pa nazaj v desno."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ett tryck på backstegstangenten raderar ett helt ord. Dra fingret åt vänster på tangenten för att radera ett tecken i taget och tillbaka åt höger för att återställa dem."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silme tuşuna dokunmak bir sözcüğün tamamını siler. Karakterleri tek tek silmek için parmağınızı tuşun üzerinde sola, geri getirmek için yeniden sağa kaydırın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дотик до клавіші видалення стирає слово повністю. Щоб видаляти по одному символу, проведіть пальцем по клавіші ліворуч, а щоб повернути символи — праворуч."
+          }
+        },
+        "zh" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点删除键会删除整个单词。在键上向左滑动手指可逐个删除字符，再向右滑动可将其恢复。"
           }
         }
       }

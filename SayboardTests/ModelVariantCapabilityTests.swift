@@ -32,3 +32,14 @@ struct ModelVariantCapabilityTests {
     #expect(Set(supporting) == expected)
   }
 }
+
+@Suite("ModelVariant.supportsTranslation")
+struct ModelVariantTranslationTests {
+
+  @Test
+  func `flag is true exactly for the whisper variants trained to translate`() {
+    let supporting = ModelVariant.allCases.filter(\.supportsTranslation)
+    let expected: Set<ModelVariant> = [.whisperTiny, .whisperBase, .whisperSmall]
+    #expect(Set(supporting) == expected)
+  }
+}

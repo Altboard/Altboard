@@ -15,12 +15,15 @@ final class KeyboardViewController: UIInputViewController {
   var isPerformingHistoryNavigation = false
   var pendingAutoActionText: String?
   var previousSpaceTap: PeriodShortcut.Tap?
+  var deletion: DeletionSession?
+  var deletionDocument: UUID?
 
   let keyboardState = KeyboardState()
 
   var processingTimeoutTimer: Timer?
   var processingStartTime: Date?
   var receivedPingDuringProcessing = false
+  var discardsStaleRecordingReply = false
 
   override func loadView() {
     super.loadView()
@@ -56,9 +59,10 @@ final class KeyboardViewController: UIInputViewController {
     self.setupForegroundObserver()
     self.setupLLMObservers()
     self.setupDictationLockObserver()
-    self.keyboardState.onStaleLevelDetected = { [weak self] in
-      guard let self else { return }
-      self.resetProcessingState()
+    self.keyboardState.onWatchdogVerdict = { [weak self] verdict in
+      guard let self else { return false }
+      self.handleWatchdogVerdict(verdict)
+      return true
     }
   }
 
@@ -207,6 +211,10 @@ final class KeyboardViewController: UIInputViewController {
         guard let vc = Self.activeInstance else {
           return
         }
+        if vc.keyboardState.isProcessing, vc.discardsStaleRecordingReply {
+          vc.discardsStaleRecordingReply = false
+          return
+        }
         vc.staleFallbackTimer?.invalidate()
         vc.staleFallbackTimer = nil
         vc.pingValidator.cancel()
@@ -218,6 +226,7 @@ final class KeyboardViewController: UIInputViewController {
         }
         vc.keyboardState.isSessionActive = true
         vc.keyboardState.startLevelPolling()
+        vc.keyboardState.noteRecordingReply()
       }
     }
 
@@ -322,11 +331,36 @@ extension KeyboardViewController {
     let _ = self.keyboardState.isSessionActive
     self.saveHostBundleId()
     self.keyboardState.isProcessing = true
+    self.discardsStaleRecordingReply = self.keyboardState.isAwaitingRecordingReply
     self.keyboardState.syncModelLoading()
     self.keyboardState.stopLevelPolling()
     let _ = self.keyboardState.isModelLoading
     TranscriptionBridge.postDarwinNotification(DarwinNotificationName.requestStopDictation)
     self.startProcessingTimeout()
+  }
+
+  private func handleWatchdogVerdict(_ verdict: RecordingWatchdog.Verdict) {
+    guard Self.activeInstance === self else {
+      self.keyboardState.stopLevelPolling()
+      return
+    }
+    switch verdict {
+    case .recording:
+      break
+
+    case .askApp:
+      self.pingMainAppForSessionStatus()
+
+    case .appStoppedRecording:
+      let settings = SharedSettings()
+      settings.dictationSessionToken = UUID().uuidString
+      settings.synchronize()
+      self.stopDictationViaDarwin()
+
+    case .appGone:
+      self.resetProcessingState()
+      self.keyboardState.dictationOutcome = .appClosed
+    }
   }
 
   private func setupSessionLifecycleObservers() {
@@ -341,6 +375,7 @@ extension KeyboardViewController {
         let isProc = vc.keyboardState.isProcessing
         vc.pingValidator.cancel()
         vc.keyboardState.isSessionActive = true
+        vc.keyboardState.noteSessionReply()
         if isProc || vc.keyboardState.isLLMProcessing {
           vc.receivedPingDuringProcessing = true
         } else {
@@ -437,17 +472,19 @@ extension KeyboardViewController {
     KeyboardProxy(
       insertText: { [weak self] text in
         self?.previousSpaceTap = nil
+        self?.deletion = nil
         self?.textDocumentProxy.insertText(text)
       },
       insertSpace: { [weak self] in
         self?.insertSpace()
       },
-      deleteBackward: { [weak self] in
-        self?.previousSpaceTap = nil
-        self?.textDocumentProxy.deleteBackward()
-      },
+      beginDeleting: { [weak self] in self?.beginDeleting() },
+      repeatDeleting: { [weak self] index in self?.repeatDeleting(index) ?? false },
+      dragDeleting: { [weak self] translation in self?.dragDeleting(translation) ?? (false, false) },
+      endDeleting: { [weak self] in self?.endDeleting() },
       deleteAll: { [weak self] in
         self?.previousSpaceTap = nil
+        self?.deletion = nil
         self?.deleteAllText()
       },
       advanceToNextInputMode: { [weak self] in
@@ -470,6 +507,7 @@ extension KeyboardViewController {
       },
       adjustTextPosition: { [weak self] offset in
         self?.previousSpaceTap = nil
+        self?.deletion = nil
         self?.textDocumentProxy.adjustTextPosition(byCharacterOffset: offset)
       },
       undoLLM: { [weak self] in self?.undoLLM() },
@@ -518,6 +556,7 @@ extension KeyboardViewController {
 
   override func textDidChange(_ textInput: (any UITextInput)?) {
     super.textDidChange(textInput)
+    self.noteDocumentChangeForDeletion()
     self.syncInputModeSwitchKey()
     self.insertDeferredAppearanceText()
   }

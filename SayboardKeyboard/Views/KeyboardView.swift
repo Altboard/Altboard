@@ -44,7 +44,10 @@ extension View {
 struct KeyboardProxy {
   let insertText: (String) -> Void
   let insertSpace: () -> Void
-  let deleteBackward: () -> Void
+  let beginDeleting: () -> Void
+  let repeatDeleting: (Int) -> Bool
+  let dragDeleting: (CGFloat) -> (startedDrag: Bool, edited: Bool)
+  let endDeleting: () -> Void
   let deleteAll: () -> Void
   let advanceToNextInputMode: () -> Void
   let openURL: (URL) -> Void

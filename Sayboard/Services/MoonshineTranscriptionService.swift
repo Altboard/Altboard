@@ -4,8 +4,23 @@ import Foundation
 
 private let defaultSampleRate: Int32 = 16_000
 
+protocol MoonshineTranscribing: AnyObject {
+  func transcribeWithoutStreaming(audioData: [Float], sampleRate: Int32, flags: UInt32) throws -> Transcript
+  func close()
+}
+
+extension Transcriber: MoonshineTranscribing { }
+
 @MainActor
 final class MoonshineTranscriptionService: ObservableObject {
+
+  init(
+    makeTranscriber: @escaping @Sendable (String, ModelArch) throws -> any MoonshineTranscribing = {
+      try Transcriber(modelPath: $0, modelArch: $1)
+    }
+  ) {
+    self.makeTranscriber = makeTranscriber
+  }
 
   @Published private(set) var loadState = ModelLoadState.unloaded
 
@@ -50,23 +65,24 @@ final class MoonshineTranscriptionService: ObservableObject {
     self.loadGeneration += 1
     self.loadTask?.cancel()
     self.loadTask = nil
-    self.transcriber?.close()
     self.transcriber = nil
     self.loadState = .unloaded
   }
 
-  private var transcriber: Transcriber?
+  private let makeTranscriber: @Sendable (String, ModelArch) throws -> any MoonshineTranscribing
+  private var transcriber: (any MoonshineTranscribing)?
   private var loadTask: Task<Void, Never>?
   private var loadGeneration = 0
 
   private static nonisolated func transcribeOffMain(
-    runner: Transcriber,
+    runner: any MoonshineTranscribing,
     audioSamples: [Float],
   ) async -> TranscriptionResult {
     do {
       let transcript = try runner.transcribeWithoutStreaming(
         audioData: audioSamples,
         sampleRate: defaultSampleRate,
+        flags: 0,
       )
       let lines = transcript.lines
       let text = lines.map(\.text).joined(separator: " ")
@@ -102,12 +118,13 @@ final class MoonshineTranscriptionService: ObservableObject {
     let expectedGen = self.loadGeneration
     self.loadState = .loading
 
+    let makeTranscriber = self.makeTranscriber
     let task = Task<Void, Never>.detached(priority: .userInitiated) { [weak self] in
       do {
         guard let arch = ModelArch(rawValue: archRawValue) else {
           throw MoonshineLoadError.invalidArch
         }
-        let loaded = try Transcriber(modelPath: directoryPath, modelArch: arch)
+        let loaded = try makeTranscriber(directoryPath, arch)
         nonisolated(unsafe) let transcriberRef = loaded
 
         await MainActor.run { [weak self] in
